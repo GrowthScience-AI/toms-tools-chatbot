@@ -29,21 +29,16 @@ function App() {
     setIsLoading(true)
 
     try {
-      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      const response = await fetch('http://localhost:3001/api/chat', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_OPENAI_API_KEY || 'your-api-key-here'}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: 'gpt-3.5-turbo',
           messages: [
-            { role: 'system', content: 'You are a helpful AI assistant created by Toms Tools. Be friendly, helpful, and concise in your responses.' },
             ...messages,
             userMessage
-          ],
-          max_tokens: 1000,
-          temperature: 0.7
+          ]
         })
       })
 
@@ -54,7 +49,7 @@ function App() {
       const data = await response.json()
       const assistantMessage = {
         role: 'assistant',
-        content: data.choices[0].message.content
+        content: data.content[0].text
       }
 
       setMessages(prev => [...prev, assistantMessage])
@@ -85,7 +80,7 @@ function App() {
           <img src={logo} alt="Toms Tools" className="h-12 w-auto" />
           <div>
             <h1 className="text-xl font-semibold text-gray-900">Toms Tools AI Assistant</h1>
-            <p className="text-sm text-gray-600">Powered by OpenAI</p>
+            <p className="text-sm text-gray-600">Powered by Claude AI</p>
           </div>
         </div>
       </header>
