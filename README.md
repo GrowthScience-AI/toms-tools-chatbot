@@ -38,10 +38,9 @@ cd toms-chatbot
 pnpm install
 ```
 
-3. Update the OpenAI API key in `src/App.jsx`:
-```javascript
-// Replace with your OpenAI API key
-'Authorization': 'Bearer YOUR_OPENAI_API_KEY'
+3. Create a `.env` file in the root directory and add your OpenAI API key:
+```bash
+VITE_OPENAI_API_KEY=your_openai_api_key_here
 ```
 
 4. Start the development server:

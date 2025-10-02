@@ -33,7 +33,7 @@ function App() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer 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'
+          'Authorization': `Bearer ${import.meta.env.VITE_OPENAI_API_KEY || 'your-api-key-here'}`
         },
         body: JSON.stringify({
           model: 'gpt-3.5-turbo',
